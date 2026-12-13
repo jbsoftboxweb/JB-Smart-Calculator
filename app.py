@@ -7,7 +7,7 @@ from calculator_core import calculate, format_result
 # ==========================================
 
 st.set_page_config(
-    page_title="JB CYBER CALC | JB Softbox",
+    page_title="JB SMART CALC | JB Softbox",
     page_icon="🧮",
     layout="centered",
     initial_sidebar_state="collapsed"
@@ -271,7 +271,7 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-st.title("⚡ JB CYBER CALC")
+st.title("JB SMART CALC")
 
 st.markdown(
     '<div class="cyber-subtitle">'
