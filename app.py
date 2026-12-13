@@ -2,182 +2,20 @@
 import streamlit as st
 from calculator_core import calculate, format_result
 
-# --------------------------------
-# PAGE SETTINGS
-# --------------------------------
+# ==========================================
+# JB SOFTBOX | CYBER CALCULATOR
+# ==========================================
 
 st.set_page_config(
-    page_title="JB Smart Calculator",
+    page_title="JB CYBER CALC | JB Softbox",
     page_icon="🧮",
     layout="centered",
     initial_sidebar_state="collapsed"
 )
 
-# --------------------------------
-# CUSTOM DESIGN
-# --------------------------------
-
-st.markdown("""
-<style>
-
-/* Main background */
-.stApp {
-    background: #0b1120;
-    color: #ffffff;
-}
-
-/* Calculator width */
-.main .block-container {
-    max-width: 460px;
-    padding: 2rem 1rem 2rem 1rem;
-}
-
-/* Hide unnecessary Streamlit elements */
-#MainMenu, footer {
-    visibility: hidden;
-}
-
-/* Brand */
-.brand {
-    text-align: center;
-    color: #38bdf8;
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 4px;
-    margin-bottom: 8px;
-}
-
-/* Heading */
-h1 {
-    text-align: center;
-    font-size: 30px !important;
-    font-weight: 800 !important;
-    color: #ffffff !important;
-    margin-bottom: 5px !important;
-}
-
-.subtitle {
-    text-align: center;
-    color: #94a3b8;
-    font-size: 14px;
-    margin-bottom: 25px;
-}
-
-/* Display */
-div[data-testid="stTextInput"] input {
-    background: #17243a !important;
-    color: #ffffff !important;
-    border: 1px solid #334968 !important;
-    border-radius: 15px !important;
-    height: 65px;
-    font-size: 25px !important;
-    text-align: right;
-    font-weight: 600;
-}
-
-div[data-testid="stTextInput"] label {
-    color: #94a3b8 !important;
-}
-
-/* All calculator buttons */
-div[data-testid="stButton"] > button {
-    width: 100%;
-    min-height: 62px;
-    border-radius: 13px;
-    background: #1e2d45;
-    color: #ffffff;
-    border: 1px solid #344966;
-    font-size: 19px;
-    font-weight: 700;
-    transition: all 0.2s ease;
-}
-
-/* Hover */
-div[data-testid="stButton"] > button:hover {
-    background: #2563eb;
-    color: #ffffff;
-    border-color: #60a5fa;
-}
-
-/* Equals button */
-div[data-testid="stButton"] > button[kind="primary"] {
-    background: #0284c7;
-    color: white;
-    border: none;
-}
-
-div[data-testid="stButton"] > button[kind="primary"]:hover {
-    background: #0ea5e9;
-}
-
-/* Spacing */
-div[data-testid="stHorizontalBlock"] {
-    gap: 10px;
-}
-
-/* History */
-.history-item {
-    background: #17243a;
-    border: 1px solid #293d5b;
-    border-radius: 10px;
-    padding: 10px 14px;
-    margin-bottom: 8px;
-    color: #cbd5e1;
-    font-size: 14px;
-}
-
-/* Footer */
-.footer {
-    text-align: center;
-    color: #64748b;
-    font-size: 12px;
-    margin-top: 30px;
-    padding-top: 15px;
-    border-top: 1px solid #26364d;
-}
-
-/* Mobile */
-@media (max-width: 480px) {
-    .main .block-container {
-        padding: 1.2rem 0.8rem;
-    }
-
-    h1 {
-        font-size: 25px !important;
-    }
-
-    div[data-testid="stButton"] > button {
-        min-height: 55px;
-        font-size: 17px;
-    }
-}
-
-</style>
-""", unsafe_allow_html=True)
-
-
-# --------------------------------
-# BRAND AND TITLE
-# --------------------------------
-
-st.markdown(
-    '<div class="brand">JB SOFTBOX</div>',
-    unsafe_allow_html=True
-)
-
-st.title("🧮 JB Smart Calculator")
-
-st.markdown(
-    '<div class="subtitle">'
-    'Simple calculations. Smarter experience.'
-    '</div>',
-    unsafe_allow_html=True
-)
-
-
-# --------------------------------
-# SESSION DATA
-# --------------------------------
+# ==========================================
+# SESSION STATE
+# ==========================================
 
 if "expression" not in st.session_state:
     st.session_state.expression = ""
@@ -188,26 +26,283 @@ if "history" not in st.session_state:
 if "error" not in st.session_state:
     st.session_state.error = ""
 
+# ==========================================
+# CYBER DESIGN
+# ==========================================
 
-# --------------------------------
-# CALCULATOR FUNCTIONS
-# --------------------------------
+st.markdown("""
+<style>
+
+/* Main background */
+.stApp {
+    background:
+        radial-gradient(ellipse at 15% 15%,
+        rgba(0, 225, 255, 0.12), transparent 40%),
+        radial-gradient(ellipse at 85% 80%,
+        rgba(125, 50, 255, 0.13), transparent 40%),
+        #070b16;
+    color: #ffffff;
+}
+
+/* Main width */
+.stMainBlockContainer {
+    max-width: 470px !important;
+    padding: 2rem 1rem 2rem !important;
+}
+
+/* Hide Streamlit branding */
+#MainMenu, footer, header {
+    visibility: hidden;
+}
+
+/* Brand */
+.cyber-brand {
+    text-align: center;
+    color: #00e5ff;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    margin-top: 8px;
+    text-shadow: 0 0 15px rgba(0,229,255,.8);
+}
+
+/* Status */
+.cyber-status {
+    text-align: center;
+    color: #65fbd2;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin: 12px 0 20px;
+}
+
+.status-dot {
+    color: #00ffae;
+    text-shadow: 0 0 12px #00ffae;
+}
+
+/* Title */
+h1 {
+    text-align: center;
+    color: #f4fbff !important;
+    font-size: 29px !important;
+    font-weight: 900 !important;
+    letter-spacing: 1px;
+    margin-bottom: 5px !important;
+    text-shadow: 0 0 18px rgba(0,229,255,.2);
+}
+
+/* Subtitle */
+.cyber-subtitle {
+    text-align: center;
+    color: #8395b5;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+}
+
+/* Calculator display label */
+div[data-testid="stTextInput"] label {
+    color: #00dfff !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 3px;
+}
+
+/* Calculator display */
+div[data-testid="stTextInput"] input {
+    background: rgba(12, 24, 43, 0.95) !important;
+    color: #00f0ff !important;
+    border: 1px solid #087f9c !important;
+    border-radius: 15px !important;
+    height: 75px !important;
+    font-size: 29px !important;
+    font-weight: 700 !important;
+    text-align: right !important;
+    box-shadow:
+        0 0 12px rgba(0,229,255,.10),
+        inset 0 0 18px rgba(0,229,255,.04);
+    caret-color: #00e5ff;
+}
+
+div[data-testid="stTextInput"] input:focus {
+    border-color: #00e5ff !important;
+    box-shadow: 0 0 18px rgba(0,229,255,.3) !important;
+}
+
+/* Button grid */
+div[data-testid="stHorizontalBlock"] {
+    gap: 9px !important;
+}
+
+/* Standard buttons */
+div[data-testid="stButton"] > button {
+    width: 100%;
+    min-height: 62px;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #14233c, #101a2e);
+    color: #d9f5ff;
+    border: 1px solid #273e60;
+    font-size: 19px;
+    font-weight: 700;
+    box-shadow: 0 5px 12px rgba(0,0,0,.25);
+    transition: all .2s ease;
+}
+
+/* Hover effect */
+div[data-testid="stButton"] > button:hover {
+    background: #123b55;
+    color: #00f0ff;
+    border-color: #00e5ff;
+    box-shadow:
+        0 0 10px rgba(0,229,255,.35),
+        0 0 22px rgba(0,229,255,.12);
+    transform: translateY(-2px);
+}
+
+/* Press effect */
+div[data-testid="stButton"] > button:active {
+    transform: scale(.96);
+}
+
+/* Primary buttons: operators and equals */
+div[data-testid="stButton"] > button[kind="primary"] {
+    background: linear-gradient(135deg, #007caa, #174acb);
+    color: white;
+    border: 1px solid #00dfff;
+    box-shadow: 0 0 12px rgba(0,190,255,.22);
+}
+
+div[data-testid="stButton"] > button[kind="primary"]:hover {
+    background: linear-gradient(135deg, #00a9d5, #5655ed);
+    color: white;
+    box-shadow: 0 0 22px rgba(0,229,255,.5);
+}
+
+/* Clear and delete buttons */
+div[data-testid="stButton"] > button[kind="secondary"] {
+    border-color: #34466b;
+}
+
+/* Error message */
+div[data-testid="stAlert"] {
+    border-radius: 12px;
+    border: 1px solid #ff537b;
+}
+
+/* History */
+.history-item {
+    background: rgba(14, 31, 52, .9);
+    border: 1px solid #254b69;
+    border-left: 3px solid #00dfff;
+    border-radius: 9px;
+    padding: 12px;
+    margin-bottom: 9px;
+    color: #c5efff;
+    font-size: 13px;
+}
+
+/* Expander */
+div[data-testid="stExpander"] {
+    border: 1px solid #253e60;
+    border-radius: 14px;
+    background: rgba(12, 25, 44, .7);
+}
+
+/* Divider */
+hr {
+    border-color: #243751 !important;
+}
+
+/* Footer */
+.cyber-footer {
+    text-align: center;
+    color: #61738f;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid #243751;
+}
+
+.cyber-footer span {
+    color: #00dfff;
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+
+    .stMainBlockContainer {
+        padding: 1rem .7rem !important;
+    }
+
+    h1 {
+        font-size: 24px !important;
+    }
+
+    div[data-testid="stButton"] > button {
+        min-height: 55px;
+        font-size: 16px;
+        border-radius: 12px;
+    }
+
+    div[data-testid="stTextInput"] input {
+        height: 65px !important;
+        font-size: 24px !important;
+    }
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+
+# ==========================================
+# HEADER
+# ==========================================
+
+st.markdown(
+    '<div class="cyber-brand">JB SOFTBOX</div>',
+    unsafe_allow_html=True
+)
+
+st.markdown(
+    '<div class="cyber-status">'
+    '<span class="status-dot">●</span> SYSTEM ONLINE'
+    '</div>',
+    unsafe_allow_html=True
+)
+
+st.title("⚡ JB CYBER CALC")
+
+st.markdown(
+    '<div class="cyber-subtitle">'
+    'NEXT GENERATION CALCULATION EXPERIENCE'
+    '</div>',
+    unsafe_allow_html=True
+)
+
+
+# ==========================================
+# CALCULATION FUNCTION
+# ==========================================
 
 def press(value):
 
     current = st.session_state.expression
 
     if value == "C":
+
         st.session_state.expression = ""
         st.session_state.error = ""
 
     elif value == "DEL":
+
         st.session_state.expression = current[:-1]
         st.session_state.error = ""
 
     elif value == "=":
 
         try:
+
             result = calculate(current)
             formatted = format_result(result)
 
@@ -219,78 +314,101 @@ def press(value):
             st.session_state.error = ""
 
         except Exception as error:
+
             st.session_state.error = str(error)
 
     else:
+
         st.session_state.expression += value
         st.session_state.error = ""
 
 
-# --------------------------------
+# ==========================================
 # DISPLAY
-# --------------------------------
+# ==========================================
 
 st.text_input(
-    "CALCULATION",
+    "SYSTEM DISPLAY",
     key="expression",
     placeholder="0",
     label_visibility="visible"
 )
 
 if st.session_state.error:
-    st.error(st.session_state.error)
+    st.error("⚠️ " + st.session_state.error)
 
 
-# --------------------------------
-# BUTTON LAYOUT
-# --------------------------------
+# ==========================================
+# BUTTON GRID
+# ==========================================
 
 buttons = [
-    ["C", "DEL", "(", ")"],
-    ["7", "8", "9", "/"],
-    ["4", "5", "6", "*"],
-    ["1", "2", "3", "-"],
-    ["0", ".", "%", "+"]
+    [("AC", "C", "secondary"),
+     ("DEL", "DEL", "secondary"),
+     ("(", "(", "secondary"),
+     (")", ")", "secondary")],
+
+    [("7", "7", "secondary"),
+     ("8", "8", "secondary"),
+     ("9", "9", "secondary"),
+     ("÷", "/", "primary")],
+
+    [("4", "4", "secondary"),
+     ("5", "5", "secondary"),
+     ("6", "6", "secondary"),
+     ("×", "*", "primary")],
+
+    [("1", "1", "secondary"),
+     ("2", "2", "secondary"),
+     ("3", "3", "secondary"),
+     ("−", "-", "primary")],
+
+    [("0", "0", "secondary"),
+     (".", ".", "secondary"),
+     ("%", "%", "primary"),
+     ("+", "+", "primary")]
 ]
 
 for row_index, row in enumerate(buttons):
 
     columns = st.columns(4, gap="small")
 
-    for col_index, value in enumerate(row):
+    for col_index, (label, value, style) in enumerate(row):
 
         with columns[col_index]:
 
             st.button(
-                value,
-                key=f"button_{row_index}_{col_index}",
+                label,
+                key=f"key_{row_index}_{col_index}",
+                type=style,
                 use_container_width=True,
                 on_click=press,
                 args=(value,)
             )
 
 
-# --------------------------------
+# ==========================================
 # POWER AND EQUALS
-# --------------------------------
+# ==========================================
 
-columns = st.columns(2, gap="small")
+left, right = st.columns(2, gap="small")
 
-with columns[0]:
+with left:
 
     st.button(
-        "xʸ  ( ** )",
-        key="power_button",
+        "xʸ  POWER",
+        key="power",
+        type="secondary",
         use_container_width=True,
         on_click=press,
         args=("**",)
     )
 
-with columns[1]:
+with right:
 
     st.button(
-        "=  CALCULATE",
-        key="equals_button",
+        "⚡ EXECUTE",
+        key="execute",
         type="primary",
         use_container_width=True,
         on_click=press,
@@ -298,13 +416,13 @@ with columns[1]:
     )
 
 
-# --------------------------------
-# HISTORY
-# --------------------------------
+# ==========================================
+# CALCULATION HISTORY
+# ==========================================
 
 st.markdown("---")
 
-with st.expander("📜  Calculation History"):
+with st.expander("▤  CALCULATION HISTORY"):
 
     if st.session_state.history:
 
@@ -315,23 +433,25 @@ with st.expander("📜  Calculation History"):
                 unsafe_allow_html=True
             )
 
-        if st.button("Clear History", key="clear_history"):
+        if st.button("CLEAR HISTORY", key="clear_history"):
+
             st.session_state.history = []
             st.rerun()
 
     else:
-        st.caption("Your calculations will appear here.")
+
+        st.caption("No calculations recorded yet.")
 
 
-# --------------------------------
+# ==========================================
 # FOOTER
-# --------------------------------
+# ==========================================
 
 st.markdown(
     """
-    <div class="footer">
-        © 2026 JB Softbox<br>
-        Made with ❤️ using Python
+    <div class="cyber-footer">
+        POWERED BY <span>JB SOFTBOX</span><br><br>
+        © 2026 JB SOFTBOX | ALL RIGHTS RESERVED
     </div>
     """,
     unsafe_allow_html=True
