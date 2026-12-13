@@ -14,6 +14,8 @@ A modern calculator application by JB Softbox.
 - Responsive web interface
 - Windows desktop application
 
+[![LIVE DEMO](https://img.shields.io/badge/LIVE%20DEMO-JB%20Smart%20Calculator-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://jb-smart-calculator-sbe38wckchdgp2ru6rcaez.streamlit.app/)
+
 ## Technologies
 
 - Python
